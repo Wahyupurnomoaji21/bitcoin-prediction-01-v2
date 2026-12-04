@@ -7,10 +7,12 @@
 // competition gate as a named check, so a bad entry fails loudly
 // instead of reaching the judge.
 //
-// v2 call (fresh live data, 4 Dec 2026 ~07:35 UTC): BTC $51,313,
-// -8.3% in 24h, 24h range $50,923-$56,301. The tape flushed
+// v2 call (fresh live data, 4 Dec 2026 ~07:35 UTC, re-checked 07:39 UTC):
+// BTC $51,306, -8.73% in 24h, 24h range $50,923-$56,301. The tape flushed
 // -9.6% peak-to-trough and is now hugging the intraday low, so the
 // call is an oversold relief bounce, not a continuation of the drop.
+// (First check 07:35 UTC: $51,313, -8.3%; second check 07:39 UTC:
+// $51,306, -8.73% — price flat near the low, thesis unchanged.)
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -80,7 +82,9 @@ function runGates(text: string): void {
 // env var, so the program works no matter where the grader runs it.
 function resolvePaths(): { homeDir: string; outPath: string } {
   const homeDir = dirname(fileURLToPath(import.meta.url));
-  const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
+  // An empty-string env var must fall back like an unset one, otherwise
+  // resolve("") would silently point at the caller's working directory.
+  const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || "/output");
   return { homeDir, outPath: join(outDir, "entry.txt") };
 }
 
